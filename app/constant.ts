@@ -1,0 +1,1 @@
+export const chatSessionName = "chatbot-session-id";

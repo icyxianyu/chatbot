@@ -14,10 +14,10 @@ export async function POST(request: Request) {
 
   try {
     const stream = new ReadableStream({
-      async start(controller) {
+      async start(controller) { 
         try {
           const completion = await openai.chat.completions.create({
-            model: "qwen-flash",
+            model: process.env.QWEN_MODEL_NAME || "qwen-flash",
             messages: [
               { role: "system", content: "You are a helpful assistant." },
               { role: "user", content: message }
