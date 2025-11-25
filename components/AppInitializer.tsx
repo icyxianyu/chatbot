@@ -7,7 +7,6 @@ export function AppInitializer() {
         (async () => {
             await fetch(`${getBaseUrl()}/api/init`);
         })();
-
     }, [])
     return null;
 }
