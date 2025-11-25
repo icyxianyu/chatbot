@@ -1,17 +1,20 @@
-import './global.css';
+import "./global.css"
+import { AppSidebar } from "@/components/SideBar"
+import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar"
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ch">
-      <body
-        className={`antialiased`}
-      >
-        {children}
+    <html>
+      <body>
+        <SidebarProvider>
+          <AppSidebar />
+          <SidebarInset>
+            <main>
+              {children}
+            </main>
+          </SidebarInset>
+        </SidebarProvider>
       </body>
     </html>
-  );
+  )
 }

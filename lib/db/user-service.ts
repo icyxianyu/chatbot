@@ -15,7 +15,7 @@ export async function createUser(userId: string) {
 export async function getUser(userId: string) {
     return await withDB(async () => {
         const result = await sql`
-      SELECT user_id, password 
+      SELECT user_id 
       FROM users 
       WHERE user_id = ${userId}
     `;
